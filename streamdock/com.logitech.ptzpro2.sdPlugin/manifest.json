@@ -1,0 +1,92 @@
+{
+  "SDKVersion": 1,
+  "Name": "Logitech PTZ Pro 2",
+  "Description": "Control Logitech PTZ Pro 2 camera presets, smooth pan/tilt/zoom, optics, and quick actions over LAN with API key security.",
+  "Category": "Logitech PTZ Pro 2",
+  "CategoryIcon": "icons/category",
+  "Icon": "icons/category",
+  "Author": "PTZ Control Panel",
+  "Version": "1.0.0",
+  "CodePath": "plugin.html",
+  "PropertyInspectorPath": "pi.html",
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "2.9"
+  },
+  "Actions": [
+    {
+      "Name": "PTZ Preset Hotkey",
+      "UUID": "com.logitech.ptzpro2.preset",
+      "Icon": "icons/preset",
+      "Tooltip": "Recall a PTZ Pro 2 preset on short press (or save on 1.5s long press when enabled) with live green tally and preset title sync.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "UserTitleEnabled": true,
+      "States": [
+        {
+          "Image": "icons/preset",
+          "TitleAlignment": "bottom",
+          "FontSize": "11",
+          "ShowTitle": true
+        },
+        {
+          "Image": "icons/preset_active",
+          "TitleAlignment": "bottom",
+          "FontSize": "11",
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "Name": "PTZ Manual Control",
+      "UUID": "com.logitech.ptzpro2.move",
+      "Icon": "icons/move",
+      "Tooltip": "Pan, tilt, diagonal move, or zoom the PTZ Pro 2 in Hold-to-Move or Precision Step mode.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "UserTitleEnabled": true,
+      "States": [
+        {
+          "Image": "icons/move",
+          "TitleAlignment": "bottom",
+          "FontSize": "11",
+          "ShowTitle": true
+        }
+      ]
+    },
+    {
+      "Name": "PTZ Quick Action",
+      "UUID": "com.logitech.ptzpro2.action",
+      "Icon": "icons/action",
+      "Tooltip": "Trigger Home, Emergency Stop, Preset Next/Prev, Auto-Focus/Exposure/WB/Backlight/Low-Light/Invert toggles, Privacy Park, or Reset Image.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "SupportedInMultiActions": true,
+      "UserTitleEnabled": true,
+      "States": [
+        {
+          "Image": "icons/action",
+          "TitleAlignment": "bottom",
+          "FontSize": "11",
+          "ShowTitle": true
+        },
+        {
+          "Image": "icons/action_on",
+          "TitleAlignment": "bottom",
+          "FontSize": "11",
+          "ShowTitle": true
+        }
+      ]
+    }
+  ]
+}

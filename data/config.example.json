@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "api_key": "AUTO_GENERATED_ON_FIRST_RUN_DELETE_OR_DO_NOT_COMMIT_REAL_KEY",
+  "web_token": "AUTO_GENERATED_ON_FIRST_RUN",
+  "active_preset": 0,
+  "settings": {
+    "invert_pt": false,
+    "step_ms": 120,
+    "zoom_step": 45,
+    "require_web_key": false,
+    "park_preset": 0,
+    "patrol": {
+      "enabled": false,
+      "slots": [1, 2, 3],
+      "dwell_sec": 8,
+      "loop": true
+    }
+  },
+  "presets": [
+    { "slot": 1, "name": "Preset 1", "color": "#06b6d4", "hotkey": "1", "apply_image": false, "saved": false },
+    { "slot": 2, "name": "Preset 2", "color": "#10b981", "hotkey": "2", "apply_image": false, "saved": false },
+    { "slot": 3, "name": "Preset 3", "color": "#f59e0b", "hotkey": "3", "apply_image": false, "saved": false },
+    { "slot": 4, "name": "Preset 4", "color": "#8b5cf6", "hotkey": "4", "apply_image": false, "saved": false },
+    { "slot": 5, "name": "Preset 5", "color": "#ec4899", "hotkey": "5", "apply_image": false, "saved": false },
+    { "slot": 6, "name": "Preset 6", "color": "#3b82f6", "hotkey": "6", "apply_image": false, "saved": false },
+    { "slot": 7, "name": "Preset 7", "color": "#14b8a6", "hotkey": "7", "apply_image": false, "saved": false },
+    { "slot": 8, "name": "Preset 8", "color": "#f97316", "hotkey": "8", "apply_image": false, "saved": false }
+  ]
+}

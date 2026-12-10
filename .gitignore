@@ -1,0 +1,25 @@
+# Sensitive runtime configuration & secrets (auto-generated on first run)
+data/config.json
+data/activity.json
+data/*.lock
+data/*.tmp
+data/*.bak
+
+# Environment & secret files
+.env
+.env.*
+*.key
+*.pem
+
+# Build artifacts & debug symbols
+*.pdb
+*.obj
+*.zip
+*.log
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

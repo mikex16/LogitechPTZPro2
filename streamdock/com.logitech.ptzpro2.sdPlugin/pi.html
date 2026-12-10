@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logitech PTZ Pro 2 — Property Inspector</title>
+    <style>
+        :root {
+            --bg: #1e1e1e;
+            --surface: #252526;
+            --input-bg: #2d2d30;
+            --border: #3c3c42;
+            --border-subtle: #303036;
+            --text: #e4e4e7;
+            --text-muted: #a1a1aa;
+            --text-dim: #71717a;
+            --accent: #06b6d4;
+            --accent-hover: #0891b2;
+            --accent-text: #04161e;
+            --ok-bg: rgba(16, 185, 129, 0.14);
+            --ok-border: #10b981;
+            --ok-text: #6ee7b7;
+            --warn-bg: rgba(245, 158, 11, 0.14);
+            --warn-border: #f59e0b;
+            --warn-text: #fcd34d;
+            --err-bg: rgba(239, 68, 68, 0.14);
+            --err-border: #ef4444;
+            --err-text: #fca5a5;
+            --info-bg: rgba(6, 182, 212, 0.12);
+            --info-border: #06b6d4;
+            --info-text: #67e8f9;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 12px;
+            line-height: 1.45;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .pi-container {
+            padding: 10px 12px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pi-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .pi-brand {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 600;
+            font-size: 12px;
+            color: var(--text);
+            letter-spacing: 0.01em;
+        }
+
+        .pi-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 8px rgba(6, 182, 212, 0.7);
+            flex-shrink: 0;
+        }
+
+        .pi-badge {
+            font-size: 10px;
+            font-weight: 600;
+            color: #67e8f9;
+            background: rgba(6, 182, 212, 0.14);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            border-radius: 4px;
+            padding: 2px 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .card-title {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .field label {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .field-row {
+            display: flex;
+            gap: 6px;
+            align-items: stretch;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="number"],
+        select {
+            width: 100%;
+            background: var(--input-bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 6px 8px;
+            font-size: 12px;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.22);
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        .input-mono {
+            font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+            font-size: 11.5px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: var(--accent);
+            color: var(--accent-text);
+            padding: 7px 12px;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--accent-hover);
+            color: #ffffff;
+        }
+
+        .btn-secondary {
+            background: var(--input-bg);
+            color: var(--text);
+            border-color: var(--border);
+            font-weight: 500;
+            font-size: 11px;
+            padding: 0 9px;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #38383d;
+            border-color: #52525b;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+            cursor: pointer;
+            user-select: none;
+            padding: 2px 0;
+        }
+
+        .checkbox-row input[type="checkbox"] {
+            margin: 2px 0 0;
+            width: 14px;
+            height: 14px;
+            accent-color: var(--accent);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-label {
+            font-size: 11.5px;
+            color: var(--text);
+            line-height: 1.35;
+        }
+
+        .hint {
+            font-size: 10.5px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .hint code {
+            font-family: Consolas, "Cascadia Mono", monospace;
+            font-size: 10px;
+            background: #1b1b1e;
+            border: 1px solid var(--border-subtle);
+            border-radius: 3px;
+            padding: 0 3px;
+            color: #cbd5e1;
+        }
+
+        .status-box {
+            border-radius: 5px;
+            padding: 7px 9px;
+            font-size: 11px;
+            line-height: 1.4;
+            border: 1px solid transparent;
+            word-break: break-word;
+        }
+
+        .status-box.status-ok {
+            background: var(--ok-bg);
+            border-color: var(--ok-border);
+            color: var(--ok-text);
+        }
+
+        .status-box.status-warn {
+            background: var(--warn-bg);
+            border-color: var(--warn-border);
+            color: var(--warn-text);
+        }
+
+        .status-box.status-error {
+            background: var(--err-bg);
+            border-color: var(--err-border);
+            color: var(--err-text);
+        }
+
+        .status-box.status-info {
+            background: var(--info-bg);
+            border-color: var(--info-border);
+            color: var(--info-text);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .footer-note {
+            font-size: 10px;
+            color: var(--text-dim);
+            text-align: center;
+            padding-top: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="pi-container">
+        <div class="pi-header">
+            <div class="pi-brand">
+                <span class="pi-dot"></span>
+                <span>Logitech PTZ Pro 2</span>
+            </div>
+            <span id="actionBadge" class="pi-badge">PTZ Control</span>
+        </div>
+
+        <!-- Action 1: PTZ Preset Hotkey -->
+        <section id="section-preset" class="card hidden">
+            <h3 class="card-title">Preset Hotkey Settings</h3>
+
+            <div class="field">
+                <label for="presetSlot">Preset Slot</label>
+                <select id="presetSlot">
+                    <option value="1">Preset 1</option>
+                    <option value="2">Preset 2</option>
+                    <option value="3">Preset 3</option>
+                    <option value="4">Preset 4</option>
+                    <option value="5">Preset 5</option>
+                    <option value="6">Preset 6</option>
+                    <option value="7">Preset 7</option>
+                    <option value="8">Preset 8</option>
+                    <option value="home">Home Position (0)</option>
+                </select>
+            </div>
+
+            <label class="checkbox-row">
+                <input type="checkbox" id="syncTitle" checked />
+                <span class="checkbox-label">Sync button title with live Web Panel preset name</span>
+            </label>
+
+            <label class="checkbox-row" id="longPressRow">
+                <input type="checkbox" id="allowLongPressSave" />
+                <span class="checkbox-label">Allow Long Press (1.5s) to Save Preset to Camera</span>
+            </label>
+
+            <div class="hint" id="presetHint">
+                Short press recalls this preset and highlights the active green tally. Enable Long Press to overwrite camera memory directly from Stream Dock.
+            </div>
+        </section>
+
+        <!-- Action 2: PTZ Manual Control -->
+        <section id="section-move" class="card hidden">
+            <h3 class="card-title">Manual PTZ Control Settings</h3>
+
+            <div class="field">
+                <label for="moveDirection">Direction / Axis</label>
+                <select id="moveDirection">
+                    <optgroup label="Pan &amp; Tilt">
+                        <option value="pan_left">Pan Left (&larr;)</option>
+                        <option value="pan_right">Pan Right (&rarr;)</option>
+                        <option value="tilt_up">Tilt Up (&uarr;)</option>
+                        <option value="tilt_down">Tilt Down (&darr;)</option>
+                    </optgroup>
+                    <optgroup label="Diagonal">
+                        <option value="up_left">Up-Left (&nwarr;)</option>
+                        <option value="up_right">Up-Right (&nearr;)</option>
+                        <option value="down_left">Down-Left (&swarr;)</option>
+                        <option value="down_right">Down-Right (&searr;)</option>
+                    </optgroup>
+                    <optgroup label="Optical Zoom (1x–10x)">
+                        <option value="zoom_in">Zoom In (+)</option>
+                        <option value="zoom_out">Zoom Out (&minus;)</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="moveMode">Control Mode</label>
+                <select id="moveMode">
+                    <option value="hold">Hold-to-Move (Continuous)</option>
+                    <option value="step">Precision Step (Single Jog)</option>
+                </select>
+            </div>
+
+            <div class="field hidden" id="stepMsRow">
+                <label for="stepMs">Step Pulse Duration (ms)</label>
+                <input type="number" id="stepMs" min="40" max="1500" step="10" value="140" />
+                <div class="hint">Range: 40–1500 ms (Fine: 70ms, Normal: 140ms, Fast: 280ms).</div>
+            </div>
+
+            <div class="field hidden" id="zoomDeltaRow">
+                <label for="zoomDelta">Zoom Step Amount</label>
+                <input type="number" id="zoomDelta" min="10" max="300" step="5" value="45" />
+                <div class="hint">Optical zoom delta per pulse (100–1000 range; default 45).</div>
+            </div>
+
+            <div class="hint" id="moveModeHint">
+                Hold button to move smoothly; releasing immediately stops motors.
+            </div>
+        </section>
+
+        <!-- Action 3: PTZ Quick Action -->
+        <section id="section-action" class="card hidden">
+            <h3 class="card-title">Quick Action Settings</h3>
+
+            <div class="field">
+                <label for="quickAction">Camera Action</label>
+                <select id="quickAction">
+                    <optgroup label="Navigation &amp; Safety">
+                        <option value="home">Goto Home</option>
+                        <option value="stop">Emergency Stop Motors</option>
+                        <option value="preset_next">Next Preset</option>
+                        <option value="preset_prev">Previous Preset</option>
+                        <option value="park">Privacy Park</option>
+                    </optgroup>
+                    <optgroup label="Camera &amp; Mount Toggles (Live Tally)">
+                        <option value="toggle_autofocus">Toggle Auto-Focus</option>
+                        <option value="toggle_autoexposure">Toggle Auto-Exposure</option>
+                        <option value="toggle_autowb">Toggle Auto White Balance</option>
+                        <option value="toggle_backlight">Toggle Backlight Comp</option>
+                        <option value="toggle_lowlight">Toggle Low-Light Priority</option>
+                        <option value="toggle_invert">Toggle Ceiling Invert</option>
+                    </optgroup>
+                    <optgroup label="Optics Maintenance">
+                        <option value="reset_image">Reset Image Defaults</option>
+                    </optgroup>
+                </select>
+            </div>
+
+            <div class="hint">
+                Toggle actions automatically light up green when active on the camera.
+            </div>
+        </section>
+
+        <!-- Shared Server & API Key Configuration -->
+        <section class="card">
+            <h3 class="card-title">Server Connection &amp; API Key</h3>
+
+            <div class="field">
+                <label for="serverUrl">Server API URL</label>
+                <input type="text" id="serverUrl" class="input-mono" placeholder="http://localhost/ptz/api.php" spellcheck="false" autocomplete="off" />
+                <div class="hint">
+                    Use <code>http://localhost/ptz/api.php</code> on this PC, or your auto-detected LAN IP (e.g. <code>http://192.168.1.100/ptz/api.php</code>) from another computer.
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="apiKey">API Key</label>
+                <div class="field-row">
+                    <input type="password" id="apiKey" class="input-mono" placeholder="Paste 32-char API key from Web Panel" spellcheck="false" autocomplete="off" />
+                    <button type="button" id="toggleKeyBtn" class="btn btn-secondary" title="Show or hide API Key">Show</button>
+                </div>
+                <div class="hint">
+                    Copy from the PTZ Web Control Panel &rarr; <strong>Stream Dock &amp; API</strong> tab.
+                </div>
+            </div>
+
+            <label class="checkbox-row">
+                <input type="checkbox" id="saveGlobal" checked />
+                <span class="checkbox-label">Save URL &amp; API Key globally for all PTZ buttons</span>
+            </label>
+
+            <button type="button" id="testBtn" class="btn btn-primary">
+                Test Connection &amp; Sync Presets
+            </button>
+
+            <div id="statusBox" class="status-box hidden" role="status" aria-live="polite"></div>
+        </section>
+
+        <div class="footer-note">
+            PTZ Control Panel &bull; Stream Dock Plugin v1.0.0
+        </div>
+    </div>
+
+    <script src="pi.js"></script>
+</body>
+</html>
